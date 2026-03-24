@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>HeatmapR</title>
+
+<script src="HeatmapR_files/header-attrs-2.30/header-attrs.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="C:/Users/dillon/Documents/R/4.4.3/rmarkdown/rmarkdown/templates/html_vignette/resources/vignette.css" type="text/css" />
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">HeatmapR</h1>
+
+
+
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p><strong>HeatmapR</strong> is a lightweight R package that uses base
+graphics to facilitate the creation of high quality complex heatmaps
+that can be easily arranged with other plots. In this vignette, we will
+explore the key features of <code>HeatmapR</code> and describe the usage
+of each of the key functions in <code>HeatmapR</code> as summarised
+below:</p>
+<ul>
+<li><code>heat_map()</code> convenient wrapper around all
+<code>HeatmapR</code> functions providing an intuitive way to create
+complex heatmaps using base graphics.</li>
+<li><code>heat_map_clust()</code> is used inside <code>heat_map()</code>
+to perform hierarchical clustering on the dataset using
+<code>stats::hclust()</code>.</li>
+<li><code>heat_map_scale()</code> is used inside <code>heat_map()</code>
+to apply column- or row-wise mean, z-score or range scaling to the
+dataset prior to constructing the heatmap.</li>
+<li><code>heat_map_layout()</code> allows you to create custom plot
+layouts to arrange multiple heatmaps.</li>
+<li><code>heat_map_save()</code> can be called prior to any
+<code>heat_map()</code> call to save a high resolution image.</li>
+<li><code>heat_map_record()</code> can be called after any
+<code>heat_map()</code> calls to record the current plot for saving to
+an R object.</li>
+<li><code>heat_map_complete()</code> can be called when creating complex
+layouts to indicate when the resulting layout should be saved to file
+using <code>heat_map_save()</code>.</li>
+<li><code>heat_map_reset()</code> resets all <strong>HeatmapR</strong>
+associated settings in case things are not working as they should.</li>
+</ul>
+</div>
+<div id="construct-a-basic-heatmap" class="section level2">
+<h2>1. Construct a Basic Heatmap</h2>
+<p>Constructing a heatmap is as simple loading the
+<strong>HeatmapR</strong> package and supplying your dataset to the
+<code>heat_map()</code> function. The constructed heatmap will be in the
+same orientation as the input data and each numeric cell in the heatmap
+will be coloured using the colour scale supplied to
+<code>cell_col_scale</code>. By default, <code>heat_map()</code> uses a
+hybrid colour blind friendly <code>viridis</code> palette to offer high
+visual contrast.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(HeatmapR)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">heat_map</span>(mtcars)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-1.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="cell-properties" class="section level2">
+<h2>2. Cell Properties</h2>
+<p><code>heat_map()</code> contains a family of <code>cell_</code>
+arguments which allow for the customisation of the shape, size, colour,
+borders and text of cells within a heatmap. In the examples below, we
+will apply the same properties to every cell within the heatmap, but it
+is also possible to modify these properties per cell by supplying a
+matrix matching the dimensionality and orientation of the input
+matrix.</p>
+<div id="cell-shape" class="section level3">
+<h3>2.1 Cell Shape</h3>
+<p><code>heat_map()</code> supports different cell shapes through the
+<code>cell_shape</code> argument which can be set to either
+<code>"rect"</code> (default), <code>"circle"</code> or
+<code>"diamond"</code>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="at">cell_shape =</span> <span class="st">&quot;circle&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-3.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">cell_shape =</span> <span class="st">&quot;diamond&quot;</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-4.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="cell-size" class="section level3">
+<h3>2.2 Cell Size</h3>
+<p>The size of each cell is controlled through the
+<code>cell_size</code> argument. Setting <code>cell_size = TRUE</code>
+will scale the size of each cell based on its value in the input matrix.
+Alternatively, users can supply a separate matrix of the same
+dimensionality and orientation as the input matrix to control the size
+of the cells independently of their colour.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="at">cell_shape =</span> <span class="st">&quot;circle&quot;</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">cell_size =</span> <span class="cn">TRUE</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-5.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="cell-colours" class="section level3">
+<h3>2.3 Cell Colours</h3>
+<p>The colour of each cell in the heatmap is dependent on the type of
+data in that cell. Cells containing numeric values will be assigned
+colours based on the continuous colour scale supplied to
+<code>cell_col_scale</code>, whilst cells containing non-numeric values
+will be assigned colours from the discrete colour palette supplied to
+<code>cell_col_palette</code>. Missing values of the form
+<code>NA</code> are also supported and the colour of cells containing
+missing values can be controlled through the <code>cell_col_empty</code>
+argument. The <code>cell_col_alpha</code> argument accepts values
+ranging from zero (transparent) to one (solid) to for fine control over
+the transparency of the colour in each cell of the heatmap. In the
+example below, we will demonstrate the handling of different data types
+within <code>heat_map()</code> using a modified subset of the
+<code>iris</code> dataset where additional missing values have been
+introduced:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Modified subset of iris dataset with missing values</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>iris_sub <span class="ot">&lt;-</span> iris[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(iris), <span class="dv">25</span>), ]</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>iris_sub[<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">19</span>, <span class="dv">14</span>, <span class="dv">7</span>), <span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>iris_sub[<span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">17</span>, <span class="dv">25</span>), <span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co"># Build heatmap</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  iris_sub,</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>  <span class="at">cell_text =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>  <span class="at">cell_col_empty =</span> <span class="st">&quot;grey40&quot;</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>  <span class="at">cell_col_scale =</span> <span class="fu">c</span>(</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>    <span class="st">&quot;yellow&quot;</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>    <span class="st">&quot;orange&quot;</span>,</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>    <span class="st">&quot;red&quot;</span>,</span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>    <span class="st">&quot;black&quot;</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>  ),</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>  <span class="at">cell_col_palette =</span> <span class="fu">c</span>(</span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>    <span class="st">&quot;magenta&quot;</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>    <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>    <span class="st">&quot;green3&quot;</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>  ),</span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a>  <span class="at">cell_col_alpha =</span> <span class="dv">1</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-2.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="cell-borders" class="section level3">
+<h3>2.4 Cell Borders</h3>
+<p>The borders of every cell within the constructed heatmap can also be
+customised using the <code>cell_border_line_type</code>,
+<code>cell_border_line_width</code>, <code>cell_border_line_col</code>
+and <code>cell_border_line_col_alpha</code> arguments.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">cell_border_line_type =</span> <span class="dv">3</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">cell_border_line_width =</span> <span class="dv">2</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">cell_border_line_col =</span> <span class="st">&quot;red&quot;</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  <span class="at">cell_border_line_col_alpha =</span> <span class="dv">1</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-6.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+<div id="border-masking" class="section level4">
+<h4>2.4.1 Border Masking</h4>
+<p>The <code>cell_border_mask</code> argument allows you to selectively
+apply colored borders to specific cells by supplying a logical matrix of
+the same dimensions as the input data. Cells with <code>TRUE</code>
+values will display colored borders, while cells with <code>FALSE</code>
+values will have transparent borders. This is particularly useful for
+highlighting specific patterns or regions of interest within a
+heatmap.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Create a mask to highlight high values</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>border_mask <span class="ot">&lt;-</span> mtcars <span class="sc">&gt;</span> <span class="fu">median</span>(<span class="fu">unlist</span>(mtcars))</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  mtcars,</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  <span class="at">cell_border_line_width =</span> <span class="dv">2</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>  <span class="at">cell_border_line_col =</span> <span class="st">&quot;red&quot;</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>  <span class="at">cell_border_mask =</span> border_mask,</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Border Masking Example&quot;</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-6b.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="cell-text" class="section level3">
+<h3>2.5 Cell Text</h3>
+<p>The values of every cells within the constructed heatmap can be
+displayed by setting <code>cell_text = TRUE</code>. By default, numeric
+values are rounded to two decimal places but this can be changed through
+the <code>round</code> argument. The text displayed in each cell can
+easily be customised using the <code>cell_text_size</code>,
+<code>cell_text_font</code>, <code>cell_text_col</code> and
+<code>cell_text_col_alpha</code> arguments.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">cell_text =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">cell_text_size =</span> <span class="dv">1</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="at">cell_text_font =</span> <span class="dv">2</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>  <span class="at">cell_text_col =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>  <span class="at">cell_text_col_alpha =</span> <span class="dv">1</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;mtcars&quot;</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-7.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="data-scaling" class="section level2">
+<h2>3. Data Scaling</h2>
+<p>In the above heatmap, it is very clear that each of the columns of
+the input matrix are on completely different scales, making it difficult
+to visualise differences in columns with very small values. In order to
+represent each column on the same scale, we can apply a form of data
+scaling through the <code>scale_method</code> argument either to each
+row or column as specified by the <code>scale</code> argument.
+Currently, <code>heat_map()</code> has internal support for
+<code>"mean"</code>, <code>"range"</code> and <code>"z-score"</code>
+scaling methods that can be applied to either the rows or columns of the
+input matrix.</p>
+<div id="scaling-columns" class="section level3">
+<h3>3.1 Scaling Columns</h3>
+<p>To scale the values in every column, simply set
+<code>scale = "column</code> and specify the scaling method through the
+<code>scale_method</code> argument. For example, to apply range scaling
+to every column in the <code>mtcars</code> dataset:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="at">scale_method =</span> <span class="st">&quot;range&quot;</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;mtcars scaled columns&quot;</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-8.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="scaling-rows" class="section level3">
+<h3>3.2 Scaling Rows</h3>
+<p>Similarly, in instances where it is more appropriate to scale the
+values in each row, we can set <code>scale = "row"</code> and pass the
+required scaling method to <code>scale_method</code>. For example, to
+apply z-score scaling to every row in the <code>mtcars</code>
+dataset:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;row&quot;</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">scale_method =</span> <span class="st">&quot;zscore&quot;</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;mtcars scaled rows&quot;</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-9.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="bar-plots" class="section level2">
+<h2>4. Bar Plots</h2>
+<p>In addition to the cells of the heatmap, <code>heat_map()</code>
+supports the display of additional values in bar plots on either axis of
+the heatmap. To add bar plots to the heatmap, users should supply the
+(named) values to <code>bar_values_x</code> and/or
+<code>bar_values_y</code> in the same order as the original input
+matrix. The bar plots will be displayed on the opposite side to the axis
+text and size of the bar plot (i.e. height or width) can be controlled
+through the <code>bar_size_x</code> and <code>bar_size_y</code>
+arguments. The colours of the bars and borders can be customised using
+the <code>bar_fill_</code> and <code>bar_line_</code> family of
+arguments. In the example below, we demonstrate the addition of bar
+plots to the x and y axes of a heatmap constructed using the
+<code>mtcars</code> dataset:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">bar_values_x =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">ncol</span>(mtcars),</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="at">bar_size_x =</span> <span class="fl">0.5</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  <span class="at">bar_fill_x =</span> <span class="fu">rainbow</span>(<span class="fu">ncol</span>(mtcars)),</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="at">bar_line_col_x =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>  <span class="at">bar_values_y =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(mtcars),</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>  <span class="at">bar_size_y =</span> <span class="fl">0.8</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>  <span class="at">bar_fill_y =</span> <span class="fu">rainbow</span>(<span class="fu">ncol</span>(mtcars)),</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>  <span class="at">bar_line_col_y =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;heatmap with bar plots&quot;</span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-10.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="hierarchical-clustering" class="section level2">
+<h2>5. Hierarchical Clustering</h2>
+<p><code>heat_map()</code> also supports hierarchical clustering using
+the conventional <code>stats::hclust()</code> to construct dendrograms
+and <code>stats::cutree()</code> to partition the dendrograms into
+distinct clusters. The <code>dist_method</code> and
+<code>clust_method</code> arguments allow for control over the distance
+metric to use for hierarchical clustering (any method supported by
+<code>stats::dist()</code> or <code>"cosine"</code> for cosine distance)
+and the agglomeration method to use (any method supported by
+<code>stats::hclust()</code>).</p>
+<div id="dendrograms" class="section level3">
+<h3>5.1 Dendrograms</h3>
+<p>Dendrograms can be added to the x and/or y axis using the
+<code>tree</code>, <code>tree_x</code> or <code>tree_y</code> arguments.
+The <code>tree</code> argument indicates whether dendrograms should be
+drawn for the <code>"x"</code>, <code>"y"</code> or <code>"both"</code>
+axes. Alternatively, the <code>tree_x</code> or <code>tree_y</code>
+arguments can be set to <code>TRUE</code> to include dendrograms on the
+x or y axes respectively. The <code>tree_x</code> and
+<code>tree_y</code> arguments also accept objects of class
+<code>dist</code> or <code>hclust</code> to allow for custom dendrograms
+using unsupported distance metrics or agglomeration methods. The
+<code>tree_size_x</code> and <code>tree_size_y</code> arguments are
+scalars to control the height or width of the dendrograms on the x and y
+axes respectively. The <code>tree_scale_x</code> and
+<code>tree_scale_y</code> arguments can be used to scale the branch
+heights of the dendrogram to be the same height at each level allowing
+for better visualisation of relationships in large heatmaps.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="at">dist_method =</span> <span class="st">&quot;euclidean&quot;</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  <span class="at">clust_method =</span> <span class="st">&quot;complete&quot;</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  <span class="at">tree_x =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>  <span class="at">tree_size_x =</span> <span class="fl">0.4</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>  <span class="at">tree_y =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  <span class="at">tree_size_y =</span> <span class="fl">0.8</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Dendrograms&quot;</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-11.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+<div id="cosine-distance" class="section level4">
+<h4>5.1.1 Cosine Distance</h4>
+<p>In addition to the standard distance metrics supported by
+<code>stats::dist()</code>, <strong>HeatmapR</strong> also supports
+cosine distance for hierarchical clustering. Cosine distance (1 - cosine
+similarity) measures the angle between vectors and is particularly
+useful for high-dimensional data where the magnitude of the vectors is
+less important than their direction. This is especially valuable when
+analyzing gene expression data or other normalized datasets.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="at">dist_method =</span> <span class="st">&quot;cosine&quot;</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="at">clust_method =</span> <span class="st">&quot;complete&quot;</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="at">tree_x =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="at">tree_size_x =</span> <span class="fl">0.4</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>  <span class="at">tree_y =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>  <span class="at">tree_size_y =</span> <span class="fl">0.8</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Cosine Distance Clustering&quot;</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-11b.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+<p><strong>Absolute Distance Thresholds</strong>: When using cosine
+distance, <code>tree_cut</code> values between 0 and 1 are interpreted
+as absolute cosine distance thresholds rather than proportional tree
+heights. For example, <code>tree_cut_x = 0.5</code> means cluster at
+cosine distance of 0.5, not at 50% of the tree height. This provides
+more intuitive control over clustering based on actual distance
+values.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="co"># Cut at absolute cosine distance of 0.5</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  mtcars,</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  <span class="at">dist_method =</span> <span class="st">&quot;cosine&quot;</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>  <span class="at">tree_x =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="at">tree_cut_x =</span> <span class="fl">0.5</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  <span class="at">tree_split_x =</span> <span class="dv">1</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Cosine Distance with Absolute Threshold&quot;</span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+</div>
+<div id="clustering" class="section level3">
+<h3>5.2 Clustering</h3>
+<p>The dendrograms on either axis can be optionally cut to reveal
+clusters in the data. Dendrogram cutting is performed via the
+<code>tree_cut_x</code> and <code>tree_cut_y</code> arguments which
+accept either a fixed number of clusters or a proportion of the total
+dendrogram height where the cut should be made. The clusters can be
+spatially separated by introducing splits in the heatmap using the
+<code>tree_split_x</code> and <code>tree_split_y</code> arguments which
+are scalars that control the height or width of the splits.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  <span class="at">dist_method =</span> <span class="st">&quot;euclidean&quot;</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  <span class="at">clust_method =</span> <span class="st">&quot;complete&quot;</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>  <span class="at">tree_x =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>  <span class="at">tree_size_x =</span> <span class="fl">0.4</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>  <span class="at">tree_cut_x =</span> <span class="dv">4</span>,</span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a>  <span class="at">tree_split_x =</span> <span class="dv">1</span>,</span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a>  <span class="at">tree_y =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a>  <span class="at">tree_size_y =</span> <span class="fl">0.8</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a>  <span class="at">tree_cut_y =</span> <span class="dv">5</span>,</span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a>  <span class="at">tree_split_y =</span> <span class="dv">1</span>,</span>
+<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Hierarchical Clustering&quot;</span></span>
+<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-12.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+<p>In addition to heatmap splitting, <code>heat_map()</code> also
+supports the labelling of clusters through the
+<code>tree_label_x</code>, <code>tree_label_text_x</code>,
+<code>tree_label_y</code> and <code>tree_label_text_y</code>
+arguments.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">tree_size_x =</span> <span class="fl">0.4</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  <span class="at">tree_cut_x =</span> <span class="dv">4</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>  <span class="at">tree_split_x =</span> <span class="dv">1</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>  <span class="at">tree_label_x =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>  <span class="at">tree_label_size_x =</span> <span class="fl">1.4</span>,</span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>  <span class="at">tree_label_text_x =</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>),</span>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a>  <span class="at">tree_label_col_x =</span> <span class="fu">c</span>(</span>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a>    <span class="st">&quot;red&quot;</span>,</span>
+<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a>    <span class="st">&quot;blue&quot;</span>, </span>
+<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a>    <span class="st">&quot;green&quot;</span>, </span>
+<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a>    <span class="st">&quot;magenta&quot;</span></span>
+<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a>  ),</span>
+<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a>  <span class="at">tree_y =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a>  <span class="at">tree_size_y =</span> <span class="fl">0.8</span>,</span>
+<span id="cb16-18"><a href="#cb16-18" tabindex="-1"></a>  <span class="at">tree_cut_y =</span> <span class="dv">5</span>,</span>
+<span id="cb16-19"><a href="#cb16-19" tabindex="-1"></a>  <span class="at">tree_split_y =</span> <span class="dv">1</span>,</span>
+<span id="cb16-20"><a href="#cb16-20" tabindex="-1"></a>  <span class="at">tree_label_y =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb16-21"><a href="#cb16-21" tabindex="-1"></a>  <span class="at">tree_label_size_y =</span> <span class="dv">1</span>,</span>
+<span id="cb16-22"><a href="#cb16-22" tabindex="-1"></a>  <span class="at">tree_label_text_y =</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>),</span>
+<span id="cb16-23"><a href="#cb16-23" tabindex="-1"></a>  <span class="at">tree_label_col_y =</span> <span class="fu">c</span>(</span>
+<span id="cb16-24"><a href="#cb16-24" tabindex="-1"></a>    <span class="st">&quot;red&quot;</span>,</span>
+<span id="cb16-25"><a href="#cb16-25" tabindex="-1"></a>    <span class="st">&quot;blue&quot;</span>, </span>
+<span id="cb16-26"><a href="#cb16-26" tabindex="-1"></a>    <span class="st">&quot;green&quot;</span>, </span>
+<span id="cb16-27"><a href="#cb16-27" tabindex="-1"></a>    <span class="st">&quot;magenta&quot;</span>,</span>
+<span id="cb16-28"><a href="#cb16-28" tabindex="-1"></a>    <span class="st">&quot;orange&quot;</span></span>
+<span id="cb16-29"><a href="#cb16-29" tabindex="-1"></a>  ),</span>
+<span id="cb16-30"><a href="#cb16-30" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Cluster Labels&quot;</span></span>
+<span id="cb16-31"><a href="#cb16-31" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-13.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+<div id="manual-clustering" class="section level4">
+<h4>5.2.1 Manual Clustering</h4>
+<p>In addition to automatic hierarchical clustering,
+<strong>HeatmapR</strong> allows you to manually define clusters in two
+ways: by specifying the number of elements in each cluster, or by
+providing a vector of cluster indices. This is particularly useful when
+you want to group data based on domain knowledge or external factors
+rather than hierarchical relationships.</p>
+<p><strong>Method 1: Specify cluster sizes</strong> - Provide a vector
+indicating the number of rows/columns in each cluster:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="co"># Manual clustering by specifying cluster sizes</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="co"># Create 3 clusters: 4 columns, 3 columns, 4 columns</span></span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>  mtcars,</span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>  <span class="at">tree_cut_x =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">4</span>),</span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>  <span class="at">tree_split_x =</span> <span class="dv">1</span>,</span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>  <span class="at">tree_label_x =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>  <span class="at">tree_label_text_x =</span> <span class="fu">c</span>(<span class="st">&quot;Group A&quot;</span>, <span class="st">&quot;Group B&quot;</span>, <span class="st">&quot;Group C&quot;</span>),</span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Manual Clustering by Size&quot;</span></span>
+<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-13b.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+<p><strong>Method 2: Specify cluster indices</strong> - Provide a vector
+where each element indicates which cluster that row/column belongs
+to:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="co"># Manual clustering by assigning cluster indices</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="co"># Assign each of the 11 columns to specific clusters</span></span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>cluster_indices <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>  mtcars,</span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>,</span>
+<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a>  <span class="at">tree_cut_x =</span> cluster_indices,</span>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a>  <span class="at">tree_split_x =</span> <span class="dv">1</span>,</span>
+<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a>  <span class="at">tree_label_x =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a>  <span class="at">tree_label_text_x =</span> <span class="fu">c</span>(<span class="st">&quot;Low&quot;</span>, <span class="st">&quot;Medium&quot;</span>, <span class="st">&quot;High&quot;</span>),</span>
+<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a>  <span class="at">tree_label_col_x =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;yellow&quot;</span>, <span class="st">&quot;red&quot;</span>),</span>
+<span id="cb18-13"><a href="#cb18-13" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Manual Clustering by Index&quot;</span></span>
+<span id="cb18-14"><a href="#cb18-14" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-13c.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+<p>Manual clustering can be combined with dendrograms by setting
+<code>tree_x = TRUE</code> or <code>tree_y = TRUE</code>, allowing you
+to display the hierarchical relationships while still using your custom
+cluster definitions.</p>
+</div>
+</div>
+</div>
+<div id="legends" class="section level2">
+<h2>6. Legends</h2>
+<p><code>heat_map()</code> will automatically add legends for the colour
+scale and size of the cells in the heatmap. The <code>legend</code>
+argument controls the type(s) of legends to display including the
+<code>"colour"</code>, <code>"shape"</code> or <code>"both"</code>. The
+space available to the legend can be tweaked using the
+<code>legend_size</code> argument, and the size of the colour scale
+legend can be controlled through the <code>legend_col_scale_size</code>
+argument. The titles and text displayed in the legend(s) are also fully
+customisable using the the <code>legend_title_</code> and
+<code>legend_text_</code> family of arguments.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>  <span class="at">scale =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>  <span class="at">tree_x =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>  <span class="at">tree_y =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>  <span class="at">cell_shape =</span> <span class="st">&quot;circle&quot;</span>,</span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>  <span class="at">cell_size =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a>  <span class="at">legend =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a>  <span class="at">legend_size =</span> <span class="fl">1.5</span>,</span>
+<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a>  <span class="at">legend_col_scale_size =</span> <span class="fl">1.2</span>,</span>
+<span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a>  <span class="at">legend_title =</span> <span class="fu">c</span>(<span class="st">&quot;colour&quot;</span>, <span class="st">&quot;size&quot;</span>),</span>
+<span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Legends&quot;</span></span>
+<span id="cb19-13"><a href="#cb19-13" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-17.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="complex-layouts" class="section level2">
+<h2>7. Complex Layouts</h2>
+<p><code>HeatmapR</code> supports the arrangement of multiple heatmaps
+in complex layouts using <code>heat_map_custom()</code>.
+<code>heat_map_custom()</code> is called prior to plotting to open the
+appropriate graphics device and set the desired layout before adding the
+heatmaps. Once the layout is complete, a call is made to
+<code>heat_map_complete()</code> to reset all <code>heat_map()</code>
+associated settings. The <code>layout</code> argument can be either a
+vector indicating the desired number of rows and columns or a mtrix
+defining a more complex layout. For example, if we want to split
+different car brands into separate heatmaps and arrange them:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">heat_map_custom</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>  <span class="at">popup =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  <span class="at">popup_size =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">15</span>),</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="at">layout =</span> <span class="fu">matrix</span>(</span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>    <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">3</span>),</span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>    <span class="at">ncol =</span> <span class="dv">4</span>,</span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a>    <span class="at">nrow =</span> <span class="dv">2</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a>    <span class="at">byrow =</span> <span class="cn">TRUE</span></span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a>  )</span>
+<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a>)</span>
+<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb20-12"><a href="#cb20-12" tabindex="-1"></a>  mtcars[<span class="fu">grepl</span>(<span class="st">&quot;Merc&quot;</span>, <span class="fu">rownames</span>(mtcars)),],</span>
+<span id="cb20-13"><a href="#cb20-13" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Mercedes&quot;</span></span>
+<span id="cb20-14"><a href="#cb20-14" tabindex="-1"></a>)</span>
+<span id="cb20-15"><a href="#cb20-15" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb20-16"><a href="#cb20-16" tabindex="-1"></a>  mtcars[<span class="fu">grepl</span>(<span class="st">&quot;Mazda|Toyota&quot;</span>, <span class="fu">rownames</span>(mtcars)),],</span>
+<span id="cb20-17"><a href="#cb20-17" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Mazda | Toyota&quot;</span></span>
+<span id="cb20-18"><a href="#cb20-18" tabindex="-1"></a>)</span>
+<span id="cb20-19"><a href="#cb20-19" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb20-20"><a href="#cb20-20" tabindex="-1"></a>  mtcars[<span class="fu">grepl</span>(<span class="st">&quot;Hornet|Datsun|Volvo&quot;</span>, <span class="fu">rownames</span>(mtcars)),],</span>
+<span id="cb20-21"><a href="#cb20-21" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Hornet | Datsun | Volvo&quot;</span></span>
+<span id="cb20-22"><a href="#cb20-22" tabindex="-1"></a>)</span>
+<span id="cb20-23"><a href="#cb20-23" tabindex="-1"></a><span class="fu">heat_map_complete</span>()</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-14.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+<p><code>HeatmapR</code> also supports layouts with other plots
+generated using base graphics. For example, we could arrange a heatmap
+with a scatterplot and a boxplot.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">heat_map_custom</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>  <span class="at">popup =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>  <span class="at">popup_size =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">15</span>),</span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a>  <span class="at">layout =</span> <span class="fu">matrix</span>(</span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a>    <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">3</span>),</span>
+<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a>    <span class="at">ncol =</span> <span class="dv">4</span>,</span>
+<span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a>    <span class="at">nrow =</span> <span class="dv">2</span>,</span>
+<span id="cb21-8"><a href="#cb21-8" tabindex="-1"></a>    <span class="at">byrow =</span> <span class="cn">TRUE</span></span>
+<span id="cb21-9"><a href="#cb21-9" tabindex="-1"></a>  )</span>
+<span id="cb21-10"><a href="#cb21-10" tabindex="-1"></a>)</span>
+<span id="cb21-11"><a href="#cb21-11" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb21-12"><a href="#cb21-12" tabindex="-1"></a>  mtcars,</span>
+<span id="cb21-13"><a href="#cb21-13" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;mtcars&quot;</span></span>
+<span id="cb21-14"><a href="#cb21-14" tabindex="-1"></a>)</span>
+<span id="cb21-15"><a href="#cb21-15" tabindex="-1"></a><span class="fu">plot</span>(</span>
+<span id="cb21-16"><a href="#cb21-16" tabindex="-1"></a>  mtcars[, <span class="fu">c</span>(<span class="st">&quot;disp&quot;</span>, <span class="st">&quot;hp&quot;</span>)],</span>
+<span id="cb21-17"><a href="#cb21-17" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">&quot;Displacement&quot;</span>,</span>
+<span id="cb21-18"><a href="#cb21-18" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">&quot;Horsepower&quot;</span>,</span>
+<span id="cb21-19"><a href="#cb21-19" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">&quot;mtcars: Displacement vs Horsepower&quot;</span>,</span>
+<span id="cb21-20"><a href="#cb21-20" tabindex="-1"></a>  <span class="at">pch =</span> <span class="dv">16</span>,</span>
+<span id="cb21-21"><a href="#cb21-21" tabindex="-1"></a>  <span class="at">col =</span> <span class="st">&quot;black&quot;</span></span>
+<span id="cb21-22"><a href="#cb21-22" tabindex="-1"></a>)</span>
+<span id="cb21-23"><a href="#cb21-23" tabindex="-1"></a><span class="fu">boxplot</span>(</span>
+<span id="cb21-24"><a href="#cb21-24" tabindex="-1"></a>  mtcars[, <span class="st">&quot;disp&quot;</span>],</span>
+<span id="cb21-25"><a href="#cb21-25" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">&quot;Displacement&quot;</span>,</span>
+<span id="cb21-26"><a href="#cb21-26" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">&quot;Displacement (cu.in.)&quot;</span>,</span>
+<span id="cb21-27"><a href="#cb21-27" tabindex="-1"></a>  <span class="at">horizontal =</span> <span class="cn">TRUE</span></span>
+<span id="cb21-28"><a href="#cb21-28" tabindex="-1"></a>)</span>
+<span id="cb21-29"><a href="#cb21-29" tabindex="-1"></a><span class="fu">heat_map_complete</span>()</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-15.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="export" class="section level2">
+<h2>8. Export</h2>
+<p><code>HeatmapR</code> supports the export of high resolution images
+using <code>heat_map_save()</code> which allows control over the
+dimensions and resolution of the exported image.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a><span class="fu">heat_map_save</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>  <span class="st">&quot;mtcars.png&quot;</span>,</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  <span class="at">height =</span> <span class="fl">9.5</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>  <span class="at">width =</span> <span class="fl">5.7</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>  <span class="at">res =</span> <span class="dv">500</span></span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>)</span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a><span class="fu">heat_map</span>(</span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a>  mtcars,</span>
+<span id="cb22-9"><a href="#cb22-9" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a>  <span class="at">scale_method =</span> <span class="st">&quot;range&quot;</span>,</span>
+<span id="cb22-11"><a href="#cb22-11" tabindex="-1"></a>  <span class="at">tree_x =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb22-12"><a href="#cb22-12" tabindex="-1"></a>  <span class="at">tree_y =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb22-13"><a href="#cb22-13" tabindex="-1"></a>  <span class="at">tree_cut_x =</span> <span class="dv">4</span>,</span>
+<span id="cb22-14"><a href="#cb22-14" tabindex="-1"></a>  <span class="at">tree_cut_y =</span> <span class="dv">12</span>,</span>
+<span id="cb22-15"><a href="#cb22-15" tabindex="-1"></a>  <span class="at">cell_size =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb22-16"><a href="#cb22-16" tabindex="-1"></a>  <span class="at">cell_shape =</span> <span class="st">&quot;circle&quot;</span>,</span>
+<span id="cb22-17"><a href="#cb22-17" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;mtcars&quot;</span></span>
+<span id="cb22-18"><a href="#cb22-18" tabindex="-1"></a>)</span>
+<span id="cb22-19"><a href="#cb22-19" tabindex="-1"></a><span class="fu">heat_map_complete</span>()</span></code></pre></div>
+<p><img src="https://raw.githubusercontent.com/DillonHammill/HeatmapR/refs/heads/master/vignettes/HeatmapR/HeatmapR-16.png" alt="" width="95%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="summary" class="section level2">
+<h2>10. Summary</h2>
+<p><code>HeatmapR</code> is a lightweight R package built on base
+graphics that allows for the creation of high resolution complex
+heatmaps that can be arranged in sophisticated layouts with other plot
+objects.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
